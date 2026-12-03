@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abyan Farma | Portofolio Pribadi</title>
+  <meta name="description" content="Portofolio pribadi Abyan Farma - Pelajar & Calon Insinyur Teknik Industri dari Balikpapan, Indonesia." />
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       VARIABEL WARNA & KONFIGURASI DASAR (DARK NAVY THEME)
+       ========================================================= */
+    :root {
+      --bg-primary: #060b16;       /* Hitam kebiruan gelap */
+      --bg-secondary: #0b1324;     /* Navy gelap */
+      --bg-card: #101b33;          /* Navy untuk kartu */
+      --bg-card-hover: #162544;    /* Navy lebih terang saat hover */
+      --accent: #3b82f6;           /* Aksen biru modern */
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --text-primary: #f8fafc;     /* Putih bersih */
+      --text-secondary: #94a3b8;   /* Abu-abu kebiruan */
+      --border-color: rgba(148, 163, 184, 0.14);
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    /* =========================================================
+       NAVBAR
+       ========================================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(6, 11, 22, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .menu-toggle span {
+      width: 26px;
+      height: 2.5px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* =========================================================
+       JUDUL SECTION
+       ========================================================= */
+    .section-header {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 10px auto 0;
+      font-size: 0.98rem;
+    }
+
+    /* =========================================================
+       HERO SECTION
+       ========================================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 90px;
+      background: radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.12), transparent 45%),
+                  radial-gradient(circle at 10% 80%, rgba(16, 27, 51, 0.8), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: 3.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+
+    .hero-motto {
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      font-style: italic;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-3px);
+    }
+
+    .hero-photo-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: 320px;
+      height: 380px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =========================================================
+       TENTANG SAYA & INFORMASI PRIBADI
+       ========================================================= */
+    .about {
+      background: var(--bg-secondary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 30px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 12px;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .info-value {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .info-value a {
+      color: var(--accent);
+    }
+
+    .info-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       GALERI / SLIDE FOTO
+       ========================================================= */
+    .gallery-wrapper {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.55s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 460px;
+      position: relative;
+      background: #080f1e;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(6, 11, 22, 0.75);
+      color: #ffffff;
+      border: 1px solid var(--border-color);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      z-index: 10;
+    }
+
+    .slider-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .slider-btn.prev { left: 16px; }
+    .slider-btn.next { right: 16px; }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      background: var(--bg-card);
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      opacity: 0.4;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .slider-dot.active {
+      background: var(--accent);
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    /* =========================================================
+       PENDIDIKAN (TIMELINE MODERN)
+       ========================================================= */
+    .education {
+      background: var(--bg-secondary);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -32px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-secondary);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .timeline-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateX(6px);
+    }
+
+    .timeline-level {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* =========================================================
+       MINAT & FOKUS
+       ========================================================= */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .interest-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: var(--transition);
+    }
+
+    .interest-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateY(-6px);
+    }
+
+    .interest-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .interest-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .interest-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* =========================================================
+       KEMAMPUAN / SKILLS
+       ========================================================= */
+    .skills {
+      background: var(--bg-secondary);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .skill-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .skill-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       TUJUAN MASA DEPAN / GOALS
+       ========================================================= */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .goal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .goal-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+
+    .goal-number {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: rgba(59, 130, 246, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .goal-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .goal-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       KONTAK & SOSIAL MEDIA
+       ========================================================= */
+    .contact {
+      background: var(--bg-secondary);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-5px);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .contact-card h3 {
+      font-size: 1rem;
+    }
+
+    .contact-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    /* =========================================================
+       FOOTER & BACK TO TOP
+       ========================================================= */
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px);
+      background: #2563eb;
+    }
+
+    /* =========================================================
+       ANIMASI SCROLL REVEAL
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE DESIGN
+       ========================================================= */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-desc,
+      .hero-motto {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-motto {
+        border-left: none;
+        border-top: 2px solid var(--accent);
+        padding-left: 0;
+        padding-top: 12px;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-photo-frame {
+        width: 270px;
+        height: 320px;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: rgba(6, 11, 22, 0.97);
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 28px 0;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .slide {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#beranda" class="logo">Abyan<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" class="active">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#pendidikan">Pendidikan</a></li>
+        <li><a href="#minat">Minat</a></li>
+        <li><a href="#kemampuan">Kemampuan</a></li>
+        <li><a href="#tujuan">Tujuan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= BERANDA / HERO ================= -->
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>Balikpapan, Kalimantan Timur, Indonesia</span>
+        </div>
+        <h1>Halo, Saya <span>Abyan Farma</span></h1>
+        <p class="hero-role">Pelajar | Calon Insinyur Teknik Industri</p>
+        <p class="hero-desc">
+          Saya adalah pelajar SMA yang memiliki ketertarikan besar pada dunia teknologi, matematika, sains, dan rekayasa industri. Berkomitmen untuk terus belajar dan mempersiapkan diri menuju pendidikan tinggi.
+        </p>
+        <blockquote class="hero-motto">
+          "Everyone has their own goals, so never disturb someone else's journey."
+        </blockquote>
+        <div class="hero-buttons">
+          <a href="#tentang" class="btn btn-primary">Tentang Saya</a>
+          <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <!-- FOTO PROFIL -->
+      <div class="hero-photo-wrapper reveal">
+        <div class="hero-photo-frame">
+          <!-- Pastikan file foto berada di folder yang sama dengan index.html -->
+          <img
+            src="WhatsApp Image 2026-12-03 at 07.59.10.jpeg"
+            alt="Foto Profil Abyan Farma"
+            onerror="this.src='https://via.placeholder.com/320x380/101b33/3b82f6?text=Abyan+Farma'"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TENTANG SAYA & INFORMASI ================= -->
+  <section id="tentang" class="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Profil Diri</span>
+        <h2 class="section-title">Tentang Saya & Informasi</h2>
+        <p class="section-subtitle">Mengenal lebih dekat latar belakang, biodata, dan ketertarikan saya.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card about-text reveal">
+          <h3 style="margin-bottom: 14px;">Perkenalan Singkat</h3>
+          <p>
+            Saya adalah siswa SMA yang memiliki semangat tinggi untuk terus belajar, beradaptasi, dan berkembang di berbagai bidang. Saya tertarik pada bagaimana teknologi, manajemen, dan rekayasa industri dapat digabungkan untuk menciptakan sistem kerja yang lebih efisien dan inovatif.
+          </p>
+          <p>
+            Dengan latar belakang pendidikan yang terstruktur serta minat pada matematika dan sains, saya bercita-cita melanjutkan studi di bidang <strong>Teknik Industri</strong>, khususnya di <strong>Institut Teknologi Sepuluh Nopember (ITS)</strong>.
+          </p>
+        </div>
+
+        <!-- KARTU INFORMASI PRIBADI -->
+        <div class="card reveal">
+          <h3 style="margin-bottom: 18px;">Informasi Pribadi</h3>
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-label">Nama Lengkap</span>
+              <span class="info-value">Abyan Farma</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Tempat, Tanggal Lahir</span>
+              <span class="info-value">Pontianak, 18 Oktober 2009</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Domisili</span>
+              <span class="info-value">Balikpapan, Kalimantan Timur</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Fokus</span>
+              <span class="info-value">Pendidikan, Teknologi & Teknik Industri</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">WhatsApp</span>
+              <span class="info-value">
+                <a href="https://wa.me/62982194799306" target="_blank" rel="noopener noreferrer">0982194799306</a>
+              </span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Instagram</span>
+              <span class="info-value">
+                <a href="https://instagram.com/4bynn._" target="_blank" rel="noopener noreferrer">@4bynn._</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERI / SLIDE FOTO ================= -->
+  <section id="galeri">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Galeri</span>
+        <h2 class="section-title">Slide Foto</h2>
+        <p class="section-subtitle">Dokumentasi dan potret pribadi.</p>
+      </div>
+
+      <div class="gallery-wrapper reveal">
+        <button class="slider-btn prev" id="prevSlide" aria-label="Foto sebelumnya">&#10094;</button>
+        <button class="slider-btn next" id="nextSlide" aria-label="Foto berikutnya">&#10095;</button>
+
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide">
+            <img
+              src="WhatsApp Image 2026-12-03 at 07.59.10.jpeg"
+              alt="Foto Abyan Farma 1"
+              onerror="this.src='https://via.placeholder.com/780x460/101b33/3b82f6?text=Foto+1'"
+            />
+          </div>
+          <div class="slide">
+            <img
+              src="WhatsApp Image 2026-12-03 at 07.59.11.jpeg"
+              alt="Foto Abyan Farma 2"
+              onerror="this.src='https://via.placeholder.com/780x460/101b33/3b82f6?text=Foto+2'"
+            />
+          </div>
+          <div class="slide">
+            <img
+              src="WhatsApp Image 2026-12-03 at 07.59.11 (1).jpeg"
+              alt="Foto Abyan Farma 3"
+              onerror="this.src='https://via.placeholder.com/780x460/101b33/3b82f6?text=Foto+3'"
+            />
+          </div>
+        </div>
+
+        <div class="slider-dots" id="sliderDots">
+          <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
+          <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
+          <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PENDIDIKAN ================= -->
+  <section id="pendidikan" class="education">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Pendidikan</span>
+        <h2 class="section-title">Riwayat Pendidikan</h2>
+        <p class="section-subtitle">Perjalanan pendidikan formal yang telah dan sedang saya tempuh.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-level">Sekolah Menengah Atas (Saat Ini)</div>
+            <h3>SMAIT Al Auliya 2</h3>
+            <p>Memperdalam pemahaman di bidang sains, matematika, teknologi, serta mempersiapkan diri untuk masuk perguruan tinggi.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-level">Sekolah Menengah Pertama</div>
+            <h3>SMP Al Auliya 2</h3>
+            <p>Mengembangkan kemampuan berpikir logis, kerja sama tim, dan kedisiplinan dalam belajar.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-level">Sekolah Dasar</div>
+            <h3>SD Al Auliya 2</h3>
+            <p>Membangun fondasi akademik dasar, karakter, serta rasa ingin tahu terhadap ilmu pengetahuan.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-level">Taman Kanak-Kanak</div>
+            <h3>TK Al Auliya 2</h3>
+            <p>Langkah awal pendidikan formal dalam mengenal lingkungan belajar dan bersosialisasi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MINAT & FOKUS ================= -->
+  <section id="minat">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Minat</span>
+        <h2 class="section-title">Bidang yang Saya Minati</h2>
+        <p class="section-subtitle">Topik dan disiplin ilmu yang menjadi fokus pengembangan diri saya.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="interest-card reveal">
+          <div class="interest-icon">&#9881;</div>
+          <h3>Teknik Industri</h3>
+          <p>Mempelajari optimalisasi sistem, efisiensi proses, dan integrasi antara manusia, mesin, serta informasi.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">&#128187;</div>
+          <h3>Teknologi & Inovasi</h3>
+          <p>Mengikuti perkembangan teknologi digital, otomasi, dan penerapannya untuk memecahkan masalah nyata.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">&#128208;</div>
+          <h3>Matematika & Sains</h3>
+          <p>Mengasah kemampuan analisis kuantitatif dan logika ilmiah sebagai dasar rekayasa.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">&#128200;</div>
+          <h3>Bisnis & Manajemen</h3>
+          <p>Memahami pengelolaan sumber daya, strategi operasional, dan pengambilan keputusan yang efektif.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">&#127793;</div>
+          <h3>Pengembangan Diri</h3>
+          <p>Membangun kebiasaan positif, manajemen waktu, kepemimpinan, dan pola pikir bertumbuh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEMAMPUAN / SKILLS ================= -->
+  <section id="kemampuan" class="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Kemampuan</span>
+        <h2 class="section-title">Keterampilan</h2>
+        <p class="section-subtitle">Kemampuan yang terus saya latih dan kembangkan.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <span class="skill-name">Problem Solving</span>
+            <span class="skill-tag">Soft Skill</span>
+          </div>
+          <p class="skill-desc">Menganalisis akar masalah dan mencari solusi yang terstruktur serta efektif.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <span class="skill-name">Critical Thinking</span>
+            <span class="skill-tag">Soft Skill</span>
+          </div>
+          <p class="skill-desc">Mengevaluasi informasi secara objektif sebelum mengambil keputusan.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <span class="skill-name">Teamwork</span>
+            <span class="skill-tag">Soft Skill</span>
+          </div>
+          <p class="skill-desc">Berkolaborasi dengan baik dalam kelompok untuk mencapai tujuan bersama.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <span class="skill-name">Communication</span>
+            <span class="skill-tag">Soft Skill</span>
+          </div>
+          <p class="skill-desc">Menyampaikan ide dan gagasan secara jelas, sopan, dan mudah dipahami.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <span class="skill-name">HTML & CSS</span>
+            <span class="skill-tag">Teknis</span>
+          </div>
+          <p class="skill-desc">Membangun struktur halaman web dan mengatur tampilan antarmuka yang responsif.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-header">
+            <span class="skill-name">Basic Programming</span>
+            <span class="skill-tag">Teknis</span>
+          </div>
+          <p class="skill-desc">Memahami logika dasar pemrograman, algoritma, dan struktur kode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TUJUAN MASA DEPAN ================= -->
+  <section id="tujuan">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Visi & Target</span>
+        <h2 class="section-title">Tujuan Masa Depan</h2>
+        <p class="section-subtitle">Langkah dan cita-cita yang ingin saya capai di masa mendatang.</p>
+      </div>
+
+      <div class="goals-grid">
+        <div class="goal-card reveal">
+          <div class="goal-number">01</div>
+          <h3>Melanjutkan Pendidikan di ITS</h3>
+          <p>Diterima dan menempuh pendidikan tinggi di Institut Teknologi Sepuluh Nopember (ITS).</p>
+        </div>
+
+        <div class="goal-card reveal">
+          <div class="goal-number">02</div>
+          <h3>Jurusan Teknik Industri</h3>
+          <p>Mendalami ilmu rekayasa sistem industri, efisiensi operasional, dan manajemen mutu.</p>
+        </div>
+
+        <div class="goal-card reveal">
+          <div class="goal-number">03</div>
+          <h3>Teknologi & Manajemen</h3>
+          <p>Mengembangkan perpaduan keahlian teknologi modern dan kepemimpinan manajerial.</p>
+        </div>
+
+        <div class="goal-card reveal">
+          <div class="goal-number">04</div>
+          <h3>Inovasi Bermanfaat</h3>
+          <p>Menciptakan solusi dan inovasi nyata yang memberikan dampak positif bagi masyarakat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAK ================= -->
+  <section id="kontak" class="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Kontak</span>
+        <h2 class="section-title">Hubungi Saya</h2>
+        <p class="section-subtitle">Terhubung melalui WhatsApp, media sosial, atau email.</p>
+      </div>
+
+      <div class="contact-grid">
+        <a href="https://wa.me/62982194799306" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+          <div class="contact-icon">WA</div>
+          <h3>WhatsApp</h3>
+          <p>0982194799306</p>
+        </a>
+
+        <a href="https://instagram.com/4bynn._" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+          <div class="contact-icon">IG</div>
+          <h3>Instagram</h3>
+          <p>@4bynn._</p>
+        </a>
+
+        <!-- Ganti href dengan email Anda -->
+        <a href="mailto:email.abyan@example.com" class="contact-card reveal">
+          <div class="contact-icon">@</div>
+          <h3>Email</h3>
+          <p>email.abyan@example.com</p>
+        </a>
+
+        <!-- Ganti href dengan link LinkedIn Anda -->
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+          <div class="contact-icon">in</div>
+          <h3>LinkedIn</h3>
+          <p>Abyan Farma</p>
+        </a>
+
+        <!-- Ganti href dengan link GitHub Anda -->
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+          <div class="contact-icon">&lt;/&gt;</div>
+          <h3>GitHub</h3>
+          <p>github.com/abyanfarma</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> <span>Abyan Farma</span>. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- TOMBOL BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">&#8593;</button>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // 1. Tahun otomatis di footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Toggle Menu Mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Tutup menu saat link diklik di mobile
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // 3. Tombol Back to Top & Active Navbar Link saat Scroll
+    const backToTop = document.getElementById('backToTop');
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 4. Animasi Muncul Saat Scroll (Intersection Observer)
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // 5. Slider / Carousel Galeri Foto
+    const sliderTrack = document.getElementById('sliderTrack');
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentSlide = 0;
+
+    function updateSlider(index) {
+      if (index < 0) {
+        currentSlide = slides.length - 1;
+      } else if (index >= slides.length) {
+        currentSlide = 0;
+      } else {
+        currentSlide = index;
+      }
+      sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => updateSlider(currentSlide - 1));
+    nextBtn.addEventListener('click', () => updateSlider(currentSlide + 1));
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        updateSlider(parseInt(dot.getAttribute('data-index'), 10));
+      });
+    });
+
+    // Auto-slide setiap 5 detik
+    setInterval(() => {
+      updateSlider(currentSlide + 1);
+    }, 5000);
+  </script>
+</body>
+</html>
